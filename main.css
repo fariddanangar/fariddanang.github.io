@@ -219,11 +219,6 @@ a, button, .portfolio-item, #popup-menu, #popup-menu-overlay, .blog-card-image {
   justify-content: center
 }
 
-.container {
-  width: 100%;
-  max-width: var(--max-width)
-}
-
 /* about - fluid column for left panel */
 .about-grid {
   display: grid;
@@ -447,28 +442,16 @@ a, button, .portfolio-item, #popup-menu, #popup-menu-overlay, .blog-card-image {
     order: 2
   }
 
-  /* About page sticky image behavior */
-  .md\:sticky {
-      position: static; /* Override sticky on mobile */
-  }
-
-  /* Blog layout stacking (now default, so this override is for md */
-  /* .md\:grid-cols-2 {
-      grid-template-columns: 1fr; /* Stack on medium */
-  /* } */
-
-  /* Resume balance adjustments revert on mobile */
-  .md\:border-l { border-left-width: 0px; }
-  .md\:pl-12 { padding-left: 0px; }
-
-  /* Resume grid reverts to single column (handled by flex default) */
-  /* .md\:grid-cols-2 {
-      grid-template-columns: 1fr;
-  } */
-
-
   .logo {
     left: 12px
+  }
+}
+
+/* Keep portfolio card info visible on touch devices and small screens where hover isn't available */
+@media (hover: none), (max-width: 767px) {
+  .portfolio-info {
+    transform: translateY(0) !important;
+    opacity: 1 !important;
   }
 }
 
@@ -559,8 +542,23 @@ html.fade-in {
     backdrop-filter: blur(10px); /* Frosted glass */
 }
 
-/* ENHANCEMENT: Removed old blog styles */
-/* New minimalist grid styles are handled by Tailwind classes in blog.html */
+/* Shared read-more / back-to-blog link styling (used on blog.html and blog/*.html) */
+.read-more-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent-a);
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.read-more-link:hover {
+    color: var(--accent-b);
+    transform: translateX(4px);
+}
 
 /* Set aspect-ratio for blog images */
 .blog-card-image {
