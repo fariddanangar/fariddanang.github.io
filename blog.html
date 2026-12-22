@@ -87,12 +87,12 @@
     <header class="fixed inset-x-0 top-4 z-50 flex justify-center px-3 sm:px-4 md:px-6">
         <div class="w-full max-w-5xl min-h-[44px] flex items-center justify-center p-2 relative pointer-events-none">
             <div class="absolute left-0 lg:left-4 font-poppins text-sm sm:text-lg font-bold text-white pointer-events-auto whitespace-nowrap backdrop-blur-md bg-white/5 border border-white/10 rounded-full px-2.5 py-1 sm:px-3.5 sm:py-1.5">
-                <a href="index.html" class="text-white hover:text-[#34b7a7] transition duration-300">Farid Danang</a>
+                <a href="./" class="text-white hover:text-[#34b7a7] transition duration-300">Farid Danang</a>
             </div>
 
             <nav
                 class="flex flex-wrap gap-2 bg-white/5 backdrop-blur-md border border-white/10 rounded-full p-2 justify-center pointer-events-auto max-md:hidden">
-                <a href="index.html"
+                <a href="./"
                     class="text-white font-semibold px-3 py-2 rounded-lg text-sm hover:text-[#2aa69a] hover:bg-white/10 transition duration-300">Home</a>
                 <a href="about.html"
                     class="text-white font-semibold px-3 py-2 rounded-lg text-sm hover:text-[#2aa69a] hover:bg-white/10 transition duration-300">About</a>
@@ -134,7 +134,7 @@
                     </svg>
                 </a>
                 <!-- Mobile Menu Button (Hamburger) -->
-                <button id="mobile-menu-button" aria-label="Open menu"
+                <button id="mobile-menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="popup-menu"
                     class="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center text-white rounded-full hover:bg-white/20 transition duration-300">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor">
@@ -353,45 +353,42 @@
 
     <!-- Footer (Consistent with other pages) -->
     <footer class="py-8 text-center text-white/70 border-t border-white/5 mt-auto flex-shrink-0">
-        <div class="container max-w-6xl mx-auto">
+        <div class="container max-w-6xl mx-auto px-4">
             &copy; Farid Danang — All rights reserved.
         </div>
     </footer>
 
-    <!-- Mobile Menu Popup Modal (Consistent with other pages) -->
+    <!-- Mobile Menu Popup Modal (Unified Glass Theme) -->
     <div id="popup-menu-overlay"
-        class="fixed inset-0 bg-black bg-opacity-70 backdrop-blur-sm z-[90] transition-opacity duration-300 ease-in-out opacity-0 invisible"
+        class="fixed inset-0 z-[90] transition-opacity duration-300 ease-in-out opacity-0 invisible"
         aria-hidden="true"></div>
 
     <div id="popup-menu"
-        class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-xs rounded-xl shadow-2xl z-[100] p-6 transition-all duration-300 ease-in-out opacity-0 invisible scale-95"
+        class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-xs rounded-2xl shadow-2xl z-[100] p-5 transition-all duration-300 ease-in-out opacity-0 invisible scale-95"
         role="dialog" aria-modal="true" aria-labelledby="menu-title" aria-hidden="true">
-        <div class="flex justify-between items-center mb-6">
-            <h2 id="menu-title" class="font-poppins text-lg font-bold text-white">Navigation</h2>
-            <button id="close-popup-button" class="text-white/70 hover:text-white p-1" aria-label="Close menu">
+        <div class="flex justify-between items-center mb-4 pl-2">
+            <h2 id="menu-title" class="font-poppins text-base font-bold text-white tracking-wide">Navigation</h2>
+            <button id="close-popup-button" type="button"
+                class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-white/70 hover:text-white hover:bg-white/10 transition duration-300"
+                aria-label="Close menu">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
                     stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                 </svg>
             </button>
         </div>
-        <nav class="flex flex-col space-y-4">
-            <a href="index.html"
-                class="text-white text-xl font-bold hover:text-[#34b7a7] transition duration-300 border-b border-white/10 pb-2">Home</a>
-            <a href="about.html"
-                class="text-white text-xl font-bold hover:text-[#34b7a7] transition duration-300 border-b border-white/10 pb-2">About</a>
-            <a href="resume.html"
-                class="text-white text-xl font-bold hover:text-[#34b7a7] transition duration-300 border-b border-white/10 pb-2">Resume</a>
-            <a href="portfolio.html"
-                class="text-white text-xl font-bold hover:text-[#34b7a7] transition duration-300 border-b border-white/10 pb-2">Portfolio</a>
-            <a href="blog.html" class="text-xl font-bold transition duration-300 text-[#34b7a7]">Blog</a>
-            <!-- Active State -->
+        <nav class="flex flex-col gap-1.5" aria-label="Mobile navigation">
+            <a href="./" class="flex items-center min-h-[44px] px-4 py-2.5 rounded-xl text-base font-semibold text-white/90 hover:text-[#2aa69a] hover:bg-white/10 transition duration-300">Home</a>
+            <a href="about.html" class="flex items-center min-h-[44px] px-4 py-2.5 rounded-xl text-base font-semibold text-white/90 hover:text-[#2aa69a] hover:bg-white/10 transition duration-300">About</a>
+            <a href="resume.html" class="flex items-center min-h-[44px] px-4 py-2.5 rounded-xl text-base font-semibold text-white/90 hover:text-[#2aa69a] hover:bg-white/10 transition duration-300">Resume</a>
+            <a href="portfolio.html" class="flex items-center min-h-[44px] px-4 py-2.5 rounded-xl text-base font-semibold text-white/90 hover:text-[#2aa69a] hover:bg-white/10 transition duration-300">Portfolio</a>
+            <a href="blog.html" class="flex items-center min-h-[44px] px-4 py-2.5 rounded-xl text-base font-semibold bg-white/10 text-[#34b7a7] transition duration-300" aria-current="page">Blog</a>
         </nav>
     </div>
 
     <!-- Script for Mobile Menu (Consistent with other pages) -->
     <script>
-        // --- MOBILE MENU POPUP SCRIPT ---
+        // --- MOBILE MENU POPUP SCRIPT (Unified) ---
         document.addEventListener('DOMContentLoaded', () => {
             const menuButton = document.getElementById('mobile-menu-button');
             const closeButton = document.getElementById('close-popup-button');
@@ -401,10 +398,15 @@
 
             const openMenu = () => {
                 if (!modalMenu || !modalOverlay) return;
-                modalOverlay.classList.remove('invisible', 'opacity-0');
-                modalMenu.classList.remove('invisible', 'opacity-0', 'scale-95');
+                modalOverlay.classList.remove('invisible');
+                modalMenu.classList.remove('invisible');
+                requestAnimationFrame(() => {
+                    modalOverlay.classList.remove('opacity-0');
+                    modalMenu.classList.remove('opacity-0', 'scale-95');
+                });
                 body.style.overflow = 'hidden';
                 modalMenu.setAttribute('aria-hidden', 'false');
+                if (menuButton) menuButton.setAttribute('aria-expanded', 'true');
                 if (closeButton) closeButton.focus();
             };
 
@@ -415,21 +417,28 @@
                 setTimeout(() => {
                     modalOverlay.classList.add('invisible');
                     modalMenu.classList.add('invisible');
-                    body.style.overflow = 'auto';
-                }, 300);
+                    body.style.overflow = '';
+                }, 250);
                 modalMenu.setAttribute('aria-hidden', 'true');
-                if (menuButton) menuButton.focus();
+                if (menuButton) {
+                    menuButton.setAttribute('aria-expanded', 'false');
+                    menuButton.focus();
+                }
             };
 
             if (menuButton) menuButton.addEventListener('click', openMenu);
             if (closeButton) closeButton.addEventListener('click', closeMenu);
             if (modalOverlay) modalOverlay.addEventListener('click', closeMenu);
             if (modalMenu) {
-                const menuLinks = modalMenu.querySelectorAll('a');
-                menuLinks.forEach(link => link.addEventListener('click', closeMenu));
+                modalMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
             }
             document.addEventListener('keydown', (e) => {
-                if (e.key === "Escape" && modalMenu && !modalMenu.classList.contains('invisible')) {
+                if (e.key === 'Escape' && modalMenu && !modalMenu.classList.contains('invisible')) {
+                    closeMenu();
+                }
+            });
+            window.addEventListener('resize', () => {
+                if (window.innerWidth >= 768 && modalMenu && !modalMenu.classList.contains('invisible')) {
                     closeMenu();
                 }
             });

@@ -41,16 +41,19 @@ body {
 
 /* transitions (limited for performance) */
 /* Reduced global transition scope to avoid conflicts */
-a, button, .portfolio-item, #popup-menu, #popup-menu-overlay, .blog-card-image { /* Updated blog image class */
-  transition: transform .18s cubic-bezier(.2, .9, .2, 1), opacity .3s ease, /* Adjusted opacity duration */
-              color .18s ease, box-shadow .18s ease, background-color .18s ease, filter .18s ease, /* Added filter */
-              visibility 0s linear 0.3s; /* Delay visibility change */
+a, button, .portfolio-item, .blog-card-image {
+  transition: transform .18s cubic-bezier(.2, .9, .2, 1), opacity .3s ease,
+              color .18s ease, box-shadow .18s ease, background-color .18s ease, filter .18s ease;
 }
 
-/* Styles for when modal is hidden */
+#popup-menu, #popup-menu-overlay {
+  transition: transform .22s cubic-bezier(.2, .9, .2, 1), opacity .25s ease, visibility 0s linear 0s;
+}
+
+/* Delay hiding visibility until opacity fade-out finishes */
 #popup-menu.invisible, #popup-menu-overlay.invisible {
-    visibility: hidden;
-    transition: transform .18s cubic-bezier(.2, .9, .2, 1), opacity .3s ease, visibility 0s linear 0.3s; /* Ensure visibility transition is immediate */
+  visibility: hidden;
+  transition: transform .22s cubic-bezier(.2, .9, .2, 1), opacity .25s ease, visibility 0s linear .25s;
 }
 
 
@@ -531,15 +534,17 @@ html.fade-in {
 
 /* ENHANCEMENT: Mobile Menu Popup Styles */
 #popup-menu-overlay {
-    background-color: rgba(0, 0, 0, 0.7); /* Dimming overlay */
-    backdrop-filter: blur(4px); /* Blur background */
+    background-color: rgba(0, 0, 0, 0.72); /* Dimming overlay */
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
 }
 
 #popup-menu {
-    /* Glassy effect */
-    background: rgba(22, 22, 26, 0.7); /* Slightly transparent dark bg */
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px); /* Frosted glass */
+    /* Glassy effect matching header nav pill */
+    background: rgba(16, 16, 22, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
 }
 
 /* Shared read-more / back-to-blog link styling (used on blog.html and blog/*.html) */
