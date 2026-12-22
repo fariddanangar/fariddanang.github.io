@@ -52,7 +52,6 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            transition: all 0.3s ease;
             position: relative;
         }
 
@@ -129,9 +128,10 @@
             position: relative;
             padding-left: 18px;
             /* Space for small bullet point */
-            margin-bottom: 0.5rem;
-            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 0.6rem;
+            color: rgba(255, 255, 255, 0.82);
             font-size: 0.95rem;
+            line-height: 1.65;
         }
 
         .detail-list li::before {
@@ -281,12 +281,13 @@
         <section class="section">
             <div class="container max-w-6xl mx-auto px-4 md:px-6">
 
-                <h1 class="font-poppins text-4xl md:text-5xl font-bold mb-3 text-center text-[#34b7a7]">Resume</h1>
-                <p
-                    class="text-white/50 mb-20 text-base italic text-center max-w-md sm:max-w-lg mx-auto tracking-tight px-4">
-                    "Each role I’ve taken has helped me learn, grow, and lead in new ways.
-                    This resume shares the path I’ve built and the purpose that continues to drive me forward."
-                </p>
+                <div class="text-center mb-12 md:mb-16">
+                    <h1 class="font-poppins text-4xl md:text-5xl font-bold mb-3 text-[#34b7a7]">Resume</h1>
+                    <p class="text-white/70 text-base sm:text-[17px] italic max-w-xl mx-auto leading-relaxed">
+                        "Each role I’ve taken has helped me learn, grow, and lead in new ways.
+                        This resume shares the path I’ve built and the purpose that continues to drive me forward."
+                    </p>
+                </div>
 
                 <!--
               RESUME LAYOUT:
@@ -295,16 +296,16 @@
               - CORRECTION: Skills section moved to the second column wrapper for better balance.
               - CORRECTION: Added border and padding `md:border-l md:border-white/10 md:pl-12` to the second column wrapper.
             -->
-                <div class="flex flex-col md:grid md:grid-cols-2 md:gap-x-16"> <!-- Increased gap-x -->
+                <div class="flex flex-col md:grid md:grid-cols-2 md:gap-x-16 text-left"> <!-- Increased gap-x -->
 
                     <!-- COLUMN 1 (Desktop) / ORDERED SECTIONS (Mobile) -->
                     <div class="flex flex-col"> <!-- Wrapper for column 1 -->
                         <!-- 1) Summary -->
                         <section class="mb-12 md:mb-16 order-1"> <!-- Increased md margin -->
-                            <h3 class="font-poppins text-2xl font-bold mb-4 text-white">Summary</h3>
+                            <h3 class="font-poppins text-2xl font-bold mb-4 text-white leading-snug">Summary</h3>
                             <div class="resume-item has-line">
-                                <h4 class="text-xl font-semibold text-white">Farid Danang Abdur Rochim</h4>
-                                <p class="text-white/70 mb-4 italic">Result-oriented Team Leader with over 4 years of
+                                <h4 class="text-xl font-semibold text-white leading-snug mb-2">Farid Danang Abdur Rochim</h4>
+                                <p class="text-white/80 text-[15px] sm:text-base leading-relaxed max-w-[62ch] mb-2">Result-oriented Team Leader with over 4 years of
                                     experience in Content Operations, Quality Management, and Team Performance
                                     Optimization. Proven ability to lead cross-functional teams, streamline workflows,
                                     and translate operational insights into measurable improvements. Skilled in
@@ -316,13 +317,13 @@
 
                         <!-- 2) Professional Experience -->
                         <section class="mb-12 md:mb-0 order-2"> <!-- Removed md margin, keep mobile -->
-                            <h3 class="font-poppins text-2xl font-bold mb-4 text-white">Professional Experience</h3>
+                            <h3 class="font-poppins text-2xl font-bold mb-4 text-white leading-snug">Professional Experience</h3>
                             <!-- Role 1 -->
                             <div class="resume-item has-line">
-                                <h4 class="text-xl font-semibold text-white">Team Leader, Content Moderation Operations
+                                <h4 class="text-xl font-semibold text-white leading-snug mb-1">Team Leader, Content Moderation Operations
                                 </h4>
-                                <p class="text-sm text-white/50 mb-1">October 2022 - September 2025</p>
-                                <p class="text-sm text-white/60 mb-3">Teleperformance Indonesia</p>
+                                <p class="text-sm text-white/65 mb-0.5">October 2022 - September 2025</p>
+                                <p class="text-sm text-[#34b7a7] font-medium mb-3">Teleperformance Indonesia</p>
                                 <ul class="detail-list">
                                     <li>Led a team of content moderators to consistently achieve and exceed KPIs related
                                         to accuracy, quality, and task completion time.</li>
@@ -338,9 +339,9 @@
                             </div>
                             <!-- Role 2 -->
                             <div class="resume-item"> <!-- Last item in this section -->
-                                <h4 class="text-xl font-semibold text-white">Online Content Moderator</h4>
-                                <p class="text-sm text-white/50 mb-1">July 2021 - October 2022</p>
-                                <p class="text-sm text-white/60 mb-3">Teleperformance Indonesia</p>
+                                <h4 class="text-xl font-semibold text-white leading-snug mb-1">Online Content Moderator</h4>
+                                <p class="text-sm text-white/65 mb-0.5">July 2021 - October 2022</p>
+                                <p class="text-sm text-[#34b7a7] font-medium mb-3">Teleperformance Indonesia</p>
                                 <ul class="detail-list">
                                     <li>Reviewed and analyzed a high volume of online content daily to ensure compliance
                                         with internal and platform guidelines.</li>
@@ -362,10 +363,10 @@
 
                         <!-- 3) Skills (Moved to second column for balance) -->
                         <section class="mb-12 md:mb-16 order-3"> <!-- Added mb-12 mobile, md margin -->
-                            <h3 class="font-poppins text-2xl font-bold mb-4 text-white">Core Skills</h3>
+                            <h3 class="font-poppins text-2xl font-bold mb-4 text-white leading-snug">Core Skills</h3>
                             <!-- Skill Group 1 -->
                             <div class="resume-item has-line">
-                                <h4 class="text-xl font-semibold text-white">Content Operations Leadership</h4>
+                                <h4 class="text-xl font-semibold text-white leading-snug">Content Operations Leadership</h4>
                                 <ul class="detail-list">
                                     <li>Managing and motivating large teams to achieve performance and quality goals.
                                     </li>
@@ -373,14 +374,14 @@
                             </div>
                             <!-- Skill Group 2 -->
                             <div class="resume-item has-line">
-                                <h4 class="text-xl font-semibold text-white">Policy Interpretation & Compliance</h4>
+                                <h4 class="text-xl font-semibold text-white leading-snug">Policy Interpretation & Compliance</h4>
                                 <ul class="detail-list">
-                                    <li>Translating detailed policy requirement into operational workflows.</li>
+                                    <li>Translating detailed policy requirements into operational workflows.</li>
                                 </ul>
                             </div>
                             <!-- Skill Group 3 -->
                             <div class="resume-item has-line">
-                                <h4 class="text-xl font-semibold text-white">Performance Optimization & KPI Analysis
+                                <h4 class="text-xl font-semibold text-white leading-snug">Performance Optimization & KPI Analysis
                                 </h4>
                                 <ul class="detail-list">
                                     <li>Tracking metrics, identifying trends, and implementing corrective measures.</li>
@@ -388,43 +389,42 @@
                             </div>
                             <!-- Skill Group 4 -->
                             <div class="resume-item"> <!-- Last item in Skills -->
-                                <h4 class="text-xl font-semibold text-white">Cross-Functional Collaboration</h4>
+                                <h4 class="text-xl font-semibold text-white leading-snug">Cross-Functional Collaboration</h4>
                                 <ul class="detail-list">
-                                    <li>Working closely with quality, training, and policy stakeholders.
-                                        Analytical Reporting & Insights – Preparing operational and performance reports
-                                        for management.
-                                    </li>
+                                    <li>Working closely with quality, training, and policy stakeholders.</li>
+                                    <li>Analytical Reporting &amp; Insights – Preparing operational and performance reports
+                                        for management.</li>
                                 </ul>
                             </div>
                         </section>
 
                         <!-- 4) Technical Tools -->
                         <section class="mb-12 md:mb-16 order-4"> <!-- Added mb-12 mobile, md margin -->
-                            <h3 class="font-poppins text-2xl font-bold mb-4 text-white">Technical Tools</h3>
+                            <h3 class="font-poppins text-2xl font-bold mb-4 text-white leading-snug">Technical Tools</h3>
                             <div class="resume-item">
-                                <p class="text-sm text-white/50 mb-1">Google Workspace, Microsoft Office, Data Visualization Tools, Internal CMS & Moderators Platforms, CRM & Workflow Management Tools</p>
+                                <p class="text-[15px] text-white/80 leading-relaxed mb-1">Google Workspace, Microsoft Office, Data Visualization Tools, Internal CMS &amp; Moderation Platforms, CRM &amp; Workflow Management Tools</p>
                             </div>
                         </section>
 
                         <!-- 5) Education -->
                         <section class="mb-12 md:mb-16 order-5"> <!-- Added mb-12 mobile, md margin -->
-                            <h3 class="font-poppins text-2xl font-bold mb-4 text-white">Education</h3>
+                            <h3 class="font-poppins text-2xl font-bold mb-4 text-white leading-snug">Education</h3>
                             <div class="resume-item">
-                                <h4 class="text-xl font-semibold text-white">Bachelor of Education - Educational
+                                <h4 class="text-xl font-semibold text-white leading-snug mb-1">Bachelor of Education - Educational
                                     Technology</h4>
-                                <p class="text-sm text-white/50 mb-1">2015 - 2020</p>
-                                <p class="text-sm text-white/60 mb-1">Yogyakarta State University</p>
-                                <p class="text-sm text-white/60">GPA 3.58</p>
+                                <p class="text-sm text-white/65 mb-0.5">2015 - 2020</p>
+                                <p class="text-sm text-[#34b7a7] font-medium mb-1">Yogyakarta State University</p>
+                                <p class="text-sm text-white/80">GPA 3.58</p>
                             </div>
                         </section>
 
                         <!-- 6) Achievements -->
                         <section class="order-5"> <!-- No mb needed if last item -->
-                            <h3 class="font-poppins text-2xl font-bold mb-4 text-white">Achievements</h3>
+                            <h3 class="font-poppins text-2xl font-bold mb-4 text-white leading-snug">Achievements</h3>
                             <div class="resume-item">
-                                <h4 class="text-xl font-semibold text-white">Best Employee, Teleperformance Indonesia
+                                <h4 class="text-xl font-semibold text-white leading-snug mb-1">Best Employee, Teleperformance Indonesia
                                     (2024)</h4>
-                                <p class="text-sm text-white/70">Awarded for excellence in leadership, optimizing team
+                                <p class="text-[15px] text-white/80 leading-relaxed">Awarded for excellence in leadership, optimizing team
                                     performance metrics, and proactively identifying risks and opportunities that
                                     contributed substantially to the company’s growth that year.</p>
                             </div>

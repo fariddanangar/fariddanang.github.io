@@ -339,18 +339,19 @@ a, button, .portfolio-item, .blog-card-image {
   z-index: 1; /* Ensure overlay is above image but below info */
 }
 
-/* Text overlay remains unchanged */
+/* Text overlay with strong bottom gradient for effortless legibility */
 .portfolio-info {
     position: absolute;
     bottom: 0;
     left: 0;
     right: 0;
-    padding: 1rem;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0));
+    padding: 1.25rem 1rem 1rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.68) 65%, rgba(0, 0, 0, 0) 100%);
     transform: translateY(100%);
     opacity: 0;
     transition: transform 0.3s ease, opacity 0.3s ease;
     z-index: 2; /* Make sure info is above overlay */
+    text-align: left;
 }
 
 .portfolio-item:hover .portfolio-info {
@@ -367,6 +368,7 @@ a, button, .portfolio-item, .blog-card-image {
 .portfolio-item h4 {
   margin: 0 0 4px;
   font-size: 1rem;
+  line-height: 1.35;
   font-weight: 600;
   color: #fff;
 }
@@ -374,7 +376,8 @@ a, button, .portfolio-item, .blog-card-image {
 .portfolio-item p {
   margin: 0;
   font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.82);
 }
 
 
@@ -417,11 +420,6 @@ a, button, .portfolio-item, .blog-card-image {
 
 /* responsive adjustments */
 @media(max-width:1000px) {
-  /* Resume reverts to single column before md breakpoint */
-  /* .resume-grid {
-    grid-template-columns: 1fr;
-  } */
-
   .about-grid {
     grid-template-columns: 160px 1fr
   }
@@ -509,27 +507,27 @@ html.fade-in {
 }
 
 
-/* === RESPONSIVE BACKGROUND BEHAVIOR === */
-/* CORRECTION: Unified and centered background styling */
+/* === STATIC GPU-SMOOTH BACKGROUND ACROSS ALL DEVICES === */
+/* Uses a dedicated fixed layer with 100lvh + translate3d so it never repaints, jitters, or zooms when mobile browser toolbars hide/show */
 .global-bg {
-  background-image: url('assets/img/hero-bg.webp'); /* Use actual asset path */
-  background-attachment: fixed; /* Default */
+  background-image: url('assets/img/hero-bg.webp');
+  background-attachment: scroll;
   background-size: cover;
-  background-position: center center; /* Centered as requested */
+  background-position: center center;
   background-repeat: no-repeat;
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
   z-index: -10;
-  opacity: 0.2; /* Default opacity for all pages EXCEPT index.html */
-  transition: opacity 0.3s ease; /* Removed other transitions */
-}
-
-
-/* CORRECTION: Simplified mobile media query to only fix iOS bug */
-@media (max-width: 1024px) {
-  .global-bg {
-    background-attachment: scroll; /* Fix Safari iOS rendering bug with fixed backgrounds */
-  }
+  opacity: 0.2; /* Default opacity for all inner pages */
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 /* ENHANCEMENT: Mobile Menu Popup Styles */

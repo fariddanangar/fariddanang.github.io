@@ -66,7 +66,6 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            transition: all 0.3s ease;
             position: relative;
             /* Diperlukan agar konten body berada di atas background */
         }
@@ -186,12 +185,14 @@
             <div class="container max-w-6xl mx-auto px-4 sm:px-6 lg:px-12">
 
                 <!-- HEADING -->
-                <h1 class="font-poppins text-4xl md:text-5xl font-bold mb-4 text-[#34b7a7] text-center">
-                    About
-                </h1>
-                <p class="text-white/50 mb-16 text-base italic text-center max-w-lg mx-auto tracking-tight">
-                    "Hey there, welcome! So glad you're here. Come on in and see what I'm all about."
-                </p>
+                <div class="text-center mb-12 md:mb-16">
+                    <h1 class="font-poppins text-4xl md:text-5xl font-bold mb-3 text-[#34b7a7]">
+                        About
+                    </h1>
+                    <p class="text-white/70 text-base sm:text-[17px] italic max-w-xl mx-auto leading-relaxed">
+                        "Hey there, welcome! So glad you're here. Come on in and see what I'm all about."
+                    </p>
+                </div>
 
                 <!-- MAIN LAYOUT GRID -->
                 <!-- ENHANCEMENT: Increased gap md:gap-16 -->
