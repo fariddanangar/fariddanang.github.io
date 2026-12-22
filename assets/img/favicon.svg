@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#0d1117"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#34b7a7" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="50%" y="53%" dominant-baseline="middle" text-anchor="middle" font-family="Poppins, Inter, sans-serif" font-weight="700" font-size="28" fill="#34b7a7">FD</text>
+</svg>
