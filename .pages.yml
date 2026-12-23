@@ -1,0 +1,49 @@
+media:
+  input: assets/img
+  output: /assets/img
+  categories: [image]
+  rename: safe
+
+content:
+  - name: posts
+    label: Blog Posts
+    type: collection
+    path: posts
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Publish Date
+        type: date
+        required: true
+      - name: image
+        label: Cover Image
+        type: image
+        description: Upload or pick a cover image for the blog card and article header.
+      - name: image_alt
+        label: Cover Image Alt Text
+        type: string
+        description: Short description of the cover image for accessibility and Google SEO.
+      - name: excerpt
+        label: Short Summary
+        type: text
+        description: Optional 1-2 sentence preview for the Blog list and Google search results. Leave blank to auto-generate.
+      - name: draft
+        label: Save as Draft
+        type: boolean
+        default: false
+        description: Turn on to hide this article from the live website until ready.
+      - name: body
+        label: Article Content
+        type: rich-text
+        required: true

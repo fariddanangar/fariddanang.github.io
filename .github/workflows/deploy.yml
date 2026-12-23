@@ -1,0 +1,62 @@
+name: Build Blog & Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build blog pages, index, and sitemap
+        run: python3 scripts/build_blog.py
+
+      - name: Commit generated blog files back to main (if changed)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add blog/ blog.html sitemap.xml
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto-build blog posts and sitemap from posts/"
+            git push origin HEAD:main
+          fi
+
+      - name: Stage public site files
+        run: |
+          mkdir -p _site
+          cp -r *.html main.css CNAME robots.txt sitemap.xml .nojekyll assets blog js _site/
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
