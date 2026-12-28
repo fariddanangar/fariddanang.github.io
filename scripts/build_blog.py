@@ -23,6 +23,8 @@ POSTS_DIR = ROOT / "posts"
 BLOG_DIR = ROOT / "blog"
 BLOG_INDEX_PATH = ROOT / "blog.html"
 SITEMAP_PATH = ROOT / "sitemap.xml"
+SITEMAP_ALT_PATH = ROOT / "sitemap-pages.xml"
+SITEMAP_TXT_PATH = ROOT / "sitemap.txt"
 SITE_URL = "https://fariddanang.my.id"
 DEFAULT_OG_IMAGE = f"{SITE_URL}/assets/img/hero-bg.webp"
 
@@ -645,16 +647,19 @@ def render_blog_card(post: dict[str, Any]) -> str:
                     </article>"""
 
 
-def build_sitemap(posts: list[dict[str, Any]], today_iso: str) -> str:
-    static_urls = [
+def get_static_urls() -> list[str]:
+    return [
         f"{SITE_URL}/",
         f"{SITE_URL}/about.html",
         f"{SITE_URL}/resume.html",
         f"{SITE_URL}/portfolio.html",
         f"{SITE_URL}/blog.html",
     ]
+
+
+def build_sitemap(posts: list[dict[str, Any]], today_iso: str) -> str:
     entries: list[str] = []
-    for url in static_urls:
+    for url in get_static_urls():
         entries.append(f"  <url>\n    <loc>{url}</loc>\n    <lastmod>{today_iso}</lastmod>\n  </url>")
     for post in posts:
         entries.append(
@@ -662,6 +667,11 @@ def build_sitemap(posts: list[dict[str, Any]], today_iso: str) -> str:
         )
     body = "\n".join(entries)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n'
+
+
+def build_sitemap_txt(posts: list[dict[str, Any]]) -> str:
+    urls = get_static_urls() + [post["canonical"] for post in posts]
+    return "\n".join(urls) + "\n"
 
 
 def main() -> None:
@@ -733,9 +743,12 @@ def main() -> None:
     BLOG_INDEX_PATH.write_text(updated_blog_html, encoding="utf-8")
     print(f"Updated blog.html with {len(posts)} post cards.")
 
-    # Update sitemap.xml
-    SITEMAP_PATH.write_text(build_sitemap(posts, today_iso), encoding="utf-8")
-    print(f"Updated sitemap.xml with {5 + len(posts)} total URLs.")
+    # Update sitemap.xml, sitemap-pages.xml (GSC GitHub Pages workaround), and sitemap.txt
+    sitemap_xml = build_sitemap(posts, today_iso)
+    SITEMAP_PATH.write_text(sitemap_xml, encoding="utf-8")
+    SITEMAP_ALT_PATH.write_text(sitemap_xml, encoding="utf-8")
+    SITEMAP_TXT_PATH.write_text(build_sitemap_txt(posts), encoding="utf-8")
+    print(f"Updated sitemap.xml, sitemap-pages.xml, and sitemap.txt with {5 + len(posts)} total URLs.")
 
 
 if __name__ == "__main__":

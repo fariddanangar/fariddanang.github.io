@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://fariddanang.my.id/sitemap.xml
+Sitemap: https://fariddanang.my.id/sitemap-pages.xml
+Sitemap: https://fariddanang.my.id/sitemap.txt

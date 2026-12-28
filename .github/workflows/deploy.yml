@@ -38,7 +38,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add blog/ blog.html sitemap.xml
+          git add blog/ blog.html sitemap.xml sitemap-pages.xml sitemap.txt
           if ! git diff --cached --quiet; then
             git commit -m "Auto-build blog posts and sitemap from posts/"
             git push origin HEAD:main
@@ -47,7 +47,7 @@ jobs:
       - name: Stage public site files
         run: |
           mkdir -p _site
-          cp -r *.html main.css CNAME robots.txt sitemap.xml .nojekyll assets blog js _site/
+          cp -r *.html main.css CNAME robots.txt sitemap.xml sitemap-pages.xml sitemap.txt .nojekyll assets blog js _site/
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
